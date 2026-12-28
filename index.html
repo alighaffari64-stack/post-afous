@@ -1,53 +1,290 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>دفتر پست شهر افوس</title>
-<style>
-:root{--navy:#12345a;--blue:#1769aa;--gold:#f2b84b;--bg:#f4f7fb;--ink:#172b42}
-*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9}
-header{background:linear-gradient(120deg,#102d50,#1769aa);color:white;padding:28px 6%;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
-h1{margin:0;font-size:clamp(23px,4vw,36px)}header p{margin:5px 0 0;color:#e3efff}
-nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:white;text-decoration:none}
-.hero{padding:55px 6%;background:white}.hero h2{font-size:clamp(23px,4vw,34px);color:var(--navy);margin:0 0 10px}
-.wrap{max-width:1100px;margin:auto;padding:28px 18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.card{background:white;border-radius:16px;padding:22px;box-shadow:0 5px 22px #18395b12;margin-bottom:16px}
-.card h3{margin-top:0;color:var(--blue)}.btn{display:inline-block;background:var(--blue);color:white;padding:10px 18px;border-radius:9px;text-decoration:none;border:0;cursor:pointer;font:inherit}
-input,textarea,select{width:100%;padding:12px;border:1px solid #ccd7e4;border-radius:9px;font:inherit;margin:5px 0 12px}
-.contact a{color:var(--blue);font-weight:bold;text-decoration:none;direction:ltr;display:inline-block}
-footer{background:#102d50;color:white;text-align:center;padding:22px;margin-top:35px}
-.small{color:#62748a;font-size:14px}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffd400">
+  <title>دفتر پست افوس | رهگیری و خدمات</title>
+  <style>
+    :root{
+      --yellow:#ffd400; --turquoise:#16b8b0; --turquoise-dark:#087f7a;
+      --ink:#263238; --muted:#68757a; --paper:#fff; --bg:#f4f7f7;
+      --line:#e2e9e9; --green:#16834a; --orange:#b96b00; --red:#c13b3b; --blue:#2476b9;
+      --shadow:0 10px 28px rgba(20,50,55,.08); --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+    a{color:inherit}
+    .topbar{background:var(--yellow);padding:10px 16px;text-align:center;font-size:13px;font-weight:bold}
+    header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+    .head-inner{max-width:1100px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:15px;background:var(--yellow);display:grid;place-items:center;font-size:27px;font-weight:bold;color:var(--ink);border:2px solid var(--turquoise)}
+    h1{font-size:18px;margin:0} .sub{font-size:12px;color:var(--muted)}
+    nav{display:flex;gap:8px;flex-wrap:wrap}
+    nav a{text-decoration:none;padding:8px 12px;border-radius:10px;font-size:13px}
+    nav a:hover{background:#e8f8f7}
+    .wrap{max-width:1100px;margin:24px auto;padding:0 16px}
+    .hero{background:linear-gradient(115deg,#fff 0%,#fff 57%,#e5f8f6 100%);border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;grid-template-columns:1.3fr .7fr;gap:22px;align-items:center;box-shadow:var(--shadow)}
+    .hero h2{font-size:26px;margin:0 0 8px}.hero p{color:var(--muted);margin:0 0 18px}
+    .hero-mark{background:var(--yellow);border:3px solid var(--turquoise);border-radius:24px;min-height:150px;display:grid;place-items:center;text-align:center;font-size:20px;font-weight:bold;padding:18px}
+    .hero-mark span{display:block;font-size:42px}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:20px;box-shadow:var(--shadow)}
+    .section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+    h2,h3{margin-top:0}.section-title h2{font-size:20px;margin:0}
+    .muted{color:var(--muted);font-size:13px}
+    .track-form{display:flex;gap:10px;flex-wrap:wrap}
+    input,select,textarea{width:100%;border:1px solid #ccd8d8;border-radius:11px;padding:12px 13px;font:inherit;background:#fff;color:var(--ink);min-width:0}
+    input:focus,select:focus,textarea:focus{outline:2px solid #9de5e1;border-color:var(--turquoise)}
+    .track-form input{flex:1;min-width:220px}
+    button,.btn{border:0;border-radius:11px;padding:11px 17px;font:inherit;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+    .primary{background:var(--turquoise);color:#fff}.primary:hover{background:var(--turquoise-dark)}
+    .yellow{background:var(--yellow);color:var(--ink)}.light{background:#eaf7f6;color:var(--turquoise-dark)}
+    .danger{background:#fff0f0;color:var(--red)}
+    button:disabled{opacity:.5;cursor:not-allowed}
+    .notice{border-right:4px solid var(--orange);background:#fff8e9;padding:12px 14px;border-radius:10px;color:#684600;font-size:13px;margin-top:14px}
+    .result{display:none;margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:16px;background:#fbfdfd}
+    .result.show{display:block}
+    .status{display:inline-block;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:bold;background:#edf0f0}
+    .status.delivered{background:#e7f6ec;color:var(--green)} .status.returned{background:#ffeded;color:var(--red)}
+    .status.absent{background:#e9f3ff;color:var(--blue)} .status.pending{background:#fff4db;color:var(--orange)}
+    .status.cod{background:#fff4db;color:var(--orange)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .info{background:#f7fafa;border:1px solid var(--line);padding:12px;border-radius:12px}
+    .info small{display:block;color:var(--muted);font-size:11px}.info strong{font-size:14px;overflow-wrap:anywhere}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .service{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}
+    .service b{display:block;margin-bottom:4px}.service p{font-size:13px;color:var(--muted);margin:0}
+    .admin-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    .tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+    .tab{background:#f0f4f4;color:var(--ink);padding:9px 13px}.tab.active{background:var(--turquoise);color:#fff}
+    .admin-pane{display:none}.admin-pane.active{display:block}
+    .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    label{display:block;font-size:13px;font-weight:bold;margin-bottom:5px}
+    .field{min-width:0}
+    .wide{grid-column:1/-1}
+    .scanner-box{border:1px dashed var(--turquoise);border-radius:14px;padding:14px;background:#f4fcfb;margin-bottom:14px}
+    video{width:100%;max-height:300px;background:#111;border-radius:12px;display:none;margin-top:10px}
+    .scan-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}
+    th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+    th{background:#f5f9f9}
+    .empty{text-align:center;color:var(--muted);padding:24px}
+    footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 16px}
+    .clock{font-size:13px;color:var(--turquoise-dark);font-weight:bold}
+    @media(max-width:720px){
+      .head-inner{align-items:flex-start;flex-direction:column}
+      .hero{grid-template-columns:1fr;padding:20px}.hero h2{font-size:22px}
+      .hero-mark{min-height:105px}.hero-mark span{font-size:30px}
+      .grid,.services{grid-template-columns:1fr 1fr}
+      .form-grid{grid-template-columns:1fr}
+      .wide{grid-column:auto}
+    }
+    @media(max-width:440px){.grid,.services{grid-template-columns:1fr}.track-form button{width:100%}.panel{padding:16px}}
+  </style>
 </head>
 <body>
-<header>
- <div><h1>دفتر پست شهر افوس</h1><p>خدمات پستی و توزیع مرسولات</p></div>
- <nav><a href="#services">خدمات</a><a href="#tracking">رهگیری</a><a href="#contact">تماس با ما</a></nav>
-</header>
-<section class="hero">
- <h2>همراه مطمئن شما در ارسال و دریافت مرسولات</h2>
- <p>دفتر پست شهر افوس؛ ارائه خدمات پستی، پیگیری مرسولات و راهنمایی مراجعان.</p>
- <a class="btn" href="#contact">ارتباط با دفتر</a>
-</section>
-<main class="wrap">
- <section id="services" class="grid">
-  <article class="card"><h3>ارسال مرسولات</h3><p>پذیرش و ارسال بسته‌ها و مرسولات پستی.</p></article>
-  <article class="card"><h3>توزیع مرسولات</h3><p>خدمات توزیع و تحویل مرسولات در شهر افوس.</p></article>
-  <article class="card"><h3>راهنمایی پستی</h3><p>راهنمایی مراجعان درباره خدمات و پیگیری مرسولات.</p></article>
- </section>
- <section id="tracking" class="card">
-  <h3>رهگیری مرسوله</h3>
-  <p>برای مشاهده آخرین وضعیت مرسوله، کد رهگیری را در سامانه رسمی شرکت پست وارد کنید.</p>
-  <a class="btn" href="https://tracking.post.ir/" target="_blank" rel="noopener">ورود به سامانه رهگیری پست</a>
- </section>
- <section id="contact" class="card contact">
-  <h3>تماس با دفتر پست شهر افوس</h3>
-  <p>تلفن دفتر: <a href="tel:03157513363">03157513363</a></p>
-  <p>تلفن همراه: <a href="tel:09134253033">09134253033</a></p>
-  <p class="small">برای تماس با دفتر، روی شماره تلفن بزنید.</p>
- </section>
-</main>
-<footer>دفتر پست شهر افوس</footer>
+  <div class="topbar">دفتر پست افوس · خدمات پستی و رهگیری مرسولات</div>
+  <header>
+    <div class="head-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">پ</div>
+        <div><h1>دفتر پست افوس</h1><div class="sub">خدمات پستی، رهگیری و پاسخ‌گویی</div></div>
+      </div>
+      <nav>
+        <a href="#tracking">رهگیری مرسوله</a>
+        <a href="#services">خدمات</a>
+        <a href="#contact">تماس با دفتر</a>
+        <a href="#admin">مدیریت (پیش‌نمایش)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h2>به دفتر پست افوس خوش آمدید</h2>
+        <p>برای مشاهده وضعیت مرسوله، کد رهگیری خود را وارد کنید. برای پیگیری رسمی مرسولات پستی نیز می‌توانید از سامانه شرکت ملی پست استفاده کنید.</p>
+        <a class="btn primary" href="https://tracking.post.ir/" target="_blank" rel="noopener">ورود به سامانه رسمی رهگیری ↗</a>
+      </div>
+      <div class="hero-mark"><div><span>✉</span>همراه شما در ارسال و دریافت مرسولات</div></div>
+    </section>
+
+    <section class="panel" id="tracking">
+      <div class="section-title"><h2>رهگیری مرسوله</h2><span class="clock" id="clock">در حال دریافت زمان…</span></div>
+      <p class="muted">کد رهگیری مرسوله را وارد کنید. اطلاعات این قسمت پس از اتصال پایگاه داده و سرویس رهگیری دفتر فعال می‌شود.</p>
+      <form class="track-form" id="trackForm">
+        <input id="trackingCode" inputmode="numeric" autocomplete="off" placeholder="کد رهگیری مرسوله" aria-label="کد رهگیری مرسوله" required>
+        <button class="primary" type="submit">پیگیری مرسوله</button>
+      </form>
+      <div class="result" id="trackResult" aria-live="polite"></div>
+      <div class="notice">در نسخه فعلی، اطلاعات واقعی مرسوله‌ها به سامانه متصل نیست. برای جلوگیری از نمایش اطلاعات اشتباه، نتیجه رهگیری ساختگی نشان داده نمی‌شود.</div>
+    </section>
+
+    <section class="panel" id="services">
+      <div class="section-title"><h2>خدمات و وضعیت‌های قابل ثبت</h2></div>
+      <div class="services">
+        <div class="service"><b>تحویل‌شده</b><p>مرسوله به گیرنده تحویل داده شده است.</p></div>
+        <div class="service"><b>پرداخت در محل</b><p>مبلغ سفارش هنگام تحویل از گیرنده دریافت می‌شود.</p></div>
+        <div class="service"><b>کرایه در مقصد</b><p>هزینه ارسال در مقصد از گیرنده دریافت می‌شود.</p></div>
+        <div class="service"><b>مرجوعی</b><p>مرسوله برای بازگشت ثبت شده است.</p></div>
+        <div class="service"><b>عدم حضور</b><p>گیرنده هنگام مراجعه در محل حضور نداشته است.</p></div>
+        <div class="service"><b>توزیع‌نشده</b><p>مرسوله هنوز به مرحله توزیع نرسیده است.</p></div>
+      </div>
+    </section>
+
+    <section class="panel" id="contact">
+      <div class="section-title"><h2>ارتباط با دفتر پست افوس</h2></div>
+      <div class="grid">
+        <div class="info"><small>تلفن دفتر</small><strong><a href="tel:03157513363">03157513363</a></strong></div>
+        <div class="info"><small>تلفن همراه</small><strong><a href="tel:09134253033">09134253033</a></strong></div>
+        <div class="info"><small>ساعات کاری</small><strong>تا ساعت ۲۰:۰۰، به‌جز تعطیلات رسمی</strong></div>
+      </div>
+    </section>
+
+    <section class="panel" id="admin">
+      <div class="admin-head">
+        <div><h2 style="margin:0">پنل مدیریت مرسولات</h2><div class="muted">پیش‌نمایش فرم‌ها و اسکن بارکد با دوربین گوشی</div></div>
+        <span class="status pending">نسخه آزمایشی — بدون ذخیره‌سازی امن</span>
+      </div>
+      <div class="notice">این پنل هنوز ورود امن مدیر و پایگاه داده ندارد. اطلاعات واقعی گیرندگان یا پرداخت‌ها را در این نسخه وارد نکنید. برای استفاده عملی باید احراز هویت، پایگاه داده و ثبت امن گزارش‌ها راه‌اندازی شود.</div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="entry" type="button">ورود بسته‌ها</button>
+        <button class="tab" data-tab="list" type="button">فهرست آزمایشی</button>
+        <button class="tab" data-tab="settlement" type="button">گزارش تسویه</button>
+      </div>
+
+      <div class="admin-pane active" id="pane-entry">
+        <div class="scanner-box">
+          <b>اسکن کد رهگیری با دوربین گوشی</b>
+          <p class="muted">در Chrome اندروید و از طریق نشانی امن HTTPS، در صورت پشتیبانی مرورگر قابل استفاده است. اجازه دسترسی دوربین را تأیید کنید.</p>
+          <div class="scan-actions">
+            <button class="primary" id="startScan" type="button">شروع اسکن</button>
+            <button class="light" id="stopScan" type="button" disabled>توقف دوربین</button>
+          </div>
+          <video id="camera" playsinline muted></video>
+          <div class="muted" id="scanMessage" aria-live="polite"></div>
+        </div>
+        <form id="packageForm">
+          <div class="form-grid">
+            <div class="field"><label for="pcode">کد رهگیری *</label><input id="pcode" required autocomplete="off" placeholder="کد اسکن‌شده یا ورود دستی"></div>
+            <div class="field"><label for="pfirst">نام گیرنده</label><input id="pfirst" placeholder="نام"></div>
+            <div class="field"><label for="plast">نام خانوادگی گیرنده</label><input id="plast" placeholder="نام خانوادگی"></div>
+            <div class="field"><label for="pphone">شماره تماس</label><input id="pphone" inputmode="tel" placeholder="فقط در سامانه امن وارد شود"></div>
+            <div class="field"><label for="pstatus">وضعیت مرسوله</label><select id="pstatus">
+              <option value="توزیع‌نشده">توزیع‌نشده</option><option value="تحویل‌شده">تحویل‌شده</option><option value="عدم حضور">عدم حضور</option><option value="مرجوعی">مرجوعی</option>
+            </select></div>
+            <div class="field"><label for="pcod">پرداخت در محل</label><select id="pcod"><option value="ندارد">ندارد</option><option value="دارد">دارد</option></select></div>
+            <div class="field"><label for="pcodamount">مبلغ پرداخت در محل (تومان)</label><input id="pcodamount" inputmode="numeric" placeholder="۰"></div>
+            <div class="field"><label for="pfare">کرایه در مقصد (تومان)</label><input id="pfare" inputmode="numeric" placeholder="۰"></div>
+            <div class="field"><label for="ppayment">وضعیت پرداخت</label><select id="ppayment"><option>پرداخت نشده</option><option>پرداخت شده</option><option>تسویه شده</option></select></div>
+            <div class="field"><label for="pcourier">نام نامه‌رسان</label><input id="pcourier" placeholder="نام نامه‌رسان"></div>
+            <div class="field wide"><label for="pnote">توضیحات</label><textarea id="pnote" rows="2" placeholder="یادداشت داخلی"></textarea></div>
+          </div>
+          <p class="muted">تاریخ و ساعت این نسخه برای پیش‌نمایش ثبت می‌شود؛ سوابق دائمی و گزارش‌های مشترک پس از راه‌اندازی پایگاه داده فعال خواهند شد.</p>
+          <button class="primary" type="submit">افزودن به فهرست آزمایشی</button>
+        </form>
+      </div>
+
+      <div class="admin-pane" id="pane-list">
+        <div class="muted">این فهرست فقط در حافظه همین صفحه و تا زمان تازه‌سازی مرورگر باقی می‌ماند.</div>
+        <div class="table-wrap" style="margin-top:12px">
+          <table><thead><tr><th>کد رهگیری</th><th>گیرنده</th><th>وضعیت</th><th>پرداخت در محل</th><th>کرایه مقصد</th><th>نامه‌رسان</th><th>زمان ثبت</th></tr></thead>
+          <tbody id="packageRows"><tr><td colspan="7" class="empty">هنوز مورد آزمایشی ثبت نشده است.</td></tr></tbody></table>
+        </div>
+      </div>
+
+      <div class="admin-pane" id="pane-settlement">
+        <div class="notice">گزارش مالی واقعی، جمع دریافتی‌ها و تسویه هر نامه‌رسان در این پیش‌نمایش محاسبه یا ذخیره نمی‌شود؛ برای جلوگیری از خطای مالی باید پس از راه‌اندازی پایگاه داده و ثبت رویدادهای پرداخت فعال شود.</div>
+        <div class="grid" style="margin-top:14px">
+          <div class="info"><small>گزارش دریافتی روزانه</small><strong>پس از اتصال سامانه فعال می‌شود</strong></div>
+          <div class="info"><small>تسویه نامه‌رسان</small><strong>پس از اتصال سامانه فعال می‌شود</strong></div>
+          <div class="info"><small>سوابق پرداخت</small><strong>پس از اتصال سامانه فعال می‌شود</strong></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>دفتر پست افوس · برای رهگیری رسمی از سامانه شرکت ملی پست استفاده کنید.</footer>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const persianDate = () => new Intl.DateTimeFormat('fa-IR', {dateStyle:'short', timeStyle:'short', timeZone:'Asia/Tehran'}).format(new Date());
+    function updateClock(){ $('clock').textContent = persianDate(); }
+    updateClock(); setInterval(updateClock, 30000);
+
+    $('trackForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const code = $('trackingCode').value.trim();
+      const box = $('trackResult');
+      box.classList.add('show');
+      box.innerHTML = '<b>کد واردشده: </b>' + escapeHtml(code) +
+        '<p class="muted">سامانه رهگیری اختصاصی دفتر هنوز به پایگاه داده متصل نشده است. برای مشاهده وضعیت رسمی مرسوله، از دکمه سامانه رسمی در بالای صفحه استفاده کنید.</p>';
+    });
+    function escapeHtml(s){return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+    document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.admin-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active'); $('pane-' + btn.dataset.tab).classList.add('active');
+    }));
+
+    let cameraStream = null;
+    let scanTimer = null;
+    async function stopCamera(){
+      if(scanTimer) clearInterval(scanTimer);
+      scanTimer = null;
+      if(cameraStream) cameraStream.getTracks().forEach(t => t.stop());
+      cameraStream = null; $('camera').srcObject = null; $('camera').style.display = 'none';
+      $('startScan').disabled = false; $('stopScan').disabled = true;
+    }
+    $('startScan').addEventListener('click', async () => {
+      const video = $('camera'); const msg = $('scanMessage');
+      if(!navigator.mediaDevices?.getUserMedia){msg.textContent='مرورگر یا دستگاه شما امکان دسترسی به دوربین را فراهم نکرده است.';return;}
+      if(!('BarcodeDetector' in window)){msg.textContent='قابلیت خواندن بارکد در این مرورگر در دسترس نیست. کد را دستی وارد کنید یا بعداً کتابخانه سازگار اضافه می‌شود.';return;}
+      try{
+        const detector = new BarcodeDetector({formats:['qr_code','code_128','code_39','ean_13','ean_8','upc_a','upc_e','itf']});
+        cameraStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+        video.srcObject = cameraStream; video.style.display='block'; await video.play();
+        $('startScan').disabled = true; $('stopScan').disabled = false;
+        msg.textContent='بارکد را مقابل دوربین قرار دهید.';
+        scanTimer = setInterval(async () => {
+          if(video.readyState < 2) return;
+          try{
+            const codes = await detector.detect(video);
+            if(codes.length && codes[0].rawValue){
+              $('pcode').value = codes[0].rawValue;
+              msg.textContent='کد خوانده شد. لطفاً آن را بررسی کنید.';
+              await stopCamera();
+            }
+          }catch(err){}
+        }, 450);
+      }catch(err){msg.textContent='دسترسی به دوربین ممکن نشد. مجوز دوربین را بررسی کنید یا کد را دستی وارد کنید.';await stopCamera();}
+    });
+    $('stopScan').addEventListener('click', stopCamera);
+    window.addEventListener('pagehide', stopCamera);
+
+    const demoPackages = [];
+    $('packageForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const item = {
+        code:$('pcode').value.trim(), first:$('pfirst').value.trim(), last:$('plast').value.trim(),
+        status:$('pstatus').value, cod:$('pcod').value, codAmount:$('pcodamount').value.trim(),
+        fare:$('pfare').value.trim(), courier:$('pcourier').value.trim(), time:persianDate()
+      };
+      if(!item.code) return;
+      demoPackages.unshift(item);
+      renderRows();
+      e.target.reset();
+      $('scanMessage').textContent='مورد فقط به فهرست آزمایشی همین صفحه افزوده شد؛ در پایگاه داده ذخیره نشده است.';
+      document.querySelector('[data-tab="list"]').click();
+    });
+    function renderRows(){
+      const body = $('packageRows');
+      if(!demoPackages.length){body.innerHTML='<tr><td colspan="7" class="empty">هنوز مورد آزمایشی ثبت نشده است.</td></tr>';return;}
+      body.innerHTML=demoPackages.map(p=>'<tr><td>'+escapeHtml(p.code)+'</td><td>'+escapeHtml((p.first+' '+p.last).trim()||'—')+'</td><td>'+escapeHtml(p.status)+'</td><td>'+escapeHtml(p.cod==='دارد'?'دارد':'ندارد')+'</td><td>'+escapeHtml(p.fare||'۰')+'</td><td>'+escapeHtml(p.courier||'—')+'</td><td>'+escapeHtml(p.time)+'</td></tr>').join('');
+    }
+  </script>
 </body>
 </html>
